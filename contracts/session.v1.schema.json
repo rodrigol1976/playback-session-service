@@ -1,0 +1,67 @@
+{
+  "title": "Session",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "title": "Schema Version",
+      "default": "1",
+      "const": "1",
+      "type": "string"
+    },
+    "session_id": {
+      "title": "Session Id",
+      "type": "string"
+    },
+    "content_id": {
+      "title": "Content Id",
+      "type": "string"
+    },
+    "drm": {
+      "$ref": "#/definitions/Drm"
+    },
+    "manifest_url": {
+      "title": "Manifest Url",
+      "type": "string"
+    },
+    "max_bitrate_kbps": {
+      "title": "Max Bitrate Kbps",
+      "type": "integer"
+    },
+    "start_position_s": {
+      "title": "Start Position S",
+      "type": "integer"
+    },
+    "created_at": {
+      "title": "Created At",
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "title": "Expires At",
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "session_id",
+    "content_id",
+    "drm",
+    "manifest_url",
+    "max_bitrate_kbps",
+    "start_position_s",
+    "created_at",
+    "expires_at"
+  ],
+  "definitions": {
+    "Drm": {
+      "title": "Drm",
+      "description": "An enumeration.",
+      "enum": [
+        "widevine",
+        "fairplay",
+        "playready"
+      ],
+      "type": "string"
+    }
+  }
+}

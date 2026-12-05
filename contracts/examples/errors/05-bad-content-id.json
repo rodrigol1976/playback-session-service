@@ -1,0 +1,21 @@
+{
+  "request": {
+    "content_id": "Movie_42",
+    "device": {
+      "type": "mobile",
+      "platform": "android",
+      "os_version": "14"
+    },
+    "drm": "widevine"
+  },
+  "status": 422,
+  "response": {
+    "error": "validation_failed",
+    "fields": [
+      {
+        "field": "content_id",
+        "code": "value_error.str.regex"
+      }
+    ]
+  }
+}

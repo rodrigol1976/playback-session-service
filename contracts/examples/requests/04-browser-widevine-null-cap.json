@@ -1,0 +1,24 @@
+{
+  "request": {
+    "content_id": "news-live-1",
+    "device": {
+      "type": "web",
+      "platform": "browser",
+      "os_version": "131.0"
+    },
+    "drm": "widevine",
+    "bitrate_cap_kbps": null
+  },
+  "status": 201,
+  "response": {
+    "schema_version": "1",
+    "session_id": "sess-0001",
+    "content_id": "news-live-1",
+    "drm": "widevine",
+    "manifest_url": "https://cdn.example.com/news-live-1/manifest.mpd?exp=1768492800&sig=e3f651a20ba94a977ff0d5cf270166db",
+    "max_bitrate_kbps": 12000,
+    "start_position_s": 0,
+    "created_at": "2026-01-15T12:00:00+00:00",
+    "expires_at": "2026-01-15T16:00:00+00:00"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "setup: create .venv", "type": "shell", "command": "./scripts/setup.sh", "problemMatcher": [] },
+    { "label": "test: all", "type": "shell", "command": ".venv/bin/python -m pytest", "group": { "kind": "test", "isDefault": true }, "problemMatcher": [] },
+    { "label": "test: contract", "type": "shell", "command": ".venv/bin/python -m pytest -m contract -v", "problemMatcher": [] },
+    { "label": "test: perf (slo.json)", "type": "shell", "command": ".venv/bin/python -m pytest -m perf -v", "problemMatcher": [] },
+    { "label": "test: fast (no perf)", "type": "shell", "command": ".venv/bin/python -m pytest -m 'not perf'", "problemMatcher": [] },
+    { "label": "run: service on :8080", "type": "shell", "command": ".venv/bin/python -m playback_session --port 8080", "isBackground": true, "problemMatcher": [] }
+  ]
+}

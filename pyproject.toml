@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "playback-session-service"
+version = "1.8.2"
+description = "Issues signed playback sessions (manifest URL, DRM, bitrate cap) to video apps."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "pydantic==1.10.27",
+]
+
+[project.optional-dependencies]
+dev = ["pytest==8.4.1"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+# Team policy: deprecations are fixed when they appear, not later.
+filterwarnings = ["error"]
+markers = [
+    "contract: checks the wire format published to downstream consumers",
+    "perf: checks the latency and startup budgets in slo.json",
+]

@@ -1,0 +1,92 @@
+{
+  "title": "SessionRequest",
+  "type": "object",
+  "properties": {
+    "content_id": {
+      "title": "Content Id",
+      "pattern": "^[a-z0-9][a-z0-9-]{2,63}$",
+      "type": "string"
+    },
+    "device": {
+      "$ref": "#/definitions/Device"
+    },
+    "drm": {
+      "$ref": "#/definitions/Drm"
+    },
+    "start_position_s": {
+      "title": "Start Position S",
+      "default": 0,
+      "minimum": 0,
+      "type": "integer"
+    },
+    "bitrate_cap_kbps": {
+      "title": "Bitrate Cap Kbps",
+      "exclusiveMinimum": 0,
+      "type": "integer"
+    }
+  },
+  "required": [
+    "content_id",
+    "device",
+    "drm"
+  ],
+  "additionalProperties": false,
+  "definitions": {
+    "DeviceType": {
+      "title": "DeviceType",
+      "description": "An enumeration.",
+      "enum": [
+        "tv",
+        "mobile",
+        "web"
+      ],
+      "type": "string"
+    },
+    "Platform": {
+      "title": "Platform",
+      "description": "An enumeration.",
+      "enum": [
+        "android",
+        "ios",
+        "tvos",
+        "webos",
+        "tizen",
+        "browser"
+      ],
+      "type": "string"
+    },
+    "Device": {
+      "title": "Device",
+      "type": "object",
+      "properties": {
+        "type": {
+          "$ref": "#/definitions/DeviceType"
+        },
+        "platform": {
+          "$ref": "#/definitions/Platform"
+        },
+        "os_version": {
+          "title": "Os Version",
+          "pattern": "^\\d+(\\.\\d+){0,2}$",
+          "type": "string"
+        }
+      },
+      "required": [
+        "type",
+        "platform",
+        "os_version"
+      ],
+      "additionalProperties": false
+    },
+    "Drm": {
+      "title": "Drm",
+      "description": "An enumeration.",
+      "enum": [
+        "widevine",
+        "fairplay",
+        "playready"
+      ],
+      "type": "string"
+    }
+  }
+}

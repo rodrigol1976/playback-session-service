@@ -1,0 +1,21 @@
+{
+  "request": {
+    "content_id": "movie-0042",
+    "device": {
+      "type": "mobile",
+      "platform": "android",
+      "os_version": "14"
+    },
+    "drm": "fairplay"
+  },
+  "status": 422,
+  "response": {
+    "error": "validation_failed",
+    "fields": [
+      {
+        "field": "__root__",
+        "code": "value_error.drm_platform"
+      }
+    ]
+  }
+}

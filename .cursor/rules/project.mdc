@@ -1,0 +1,19 @@
+---
+description: How to work in playback-session-service
+alwaysApply: true
+---
+
+# playback-session-service
+
+- Python 3.13, virtualenv in `.venv` (create it with `./scripts/setup.sh`).
+- Run tests with `.venv/bin/python -m pytest`. Markers: `contract` (wire format), `perf` (budgets in `slo.json`).
+- Warnings are errors (`filterwarnings = ["error"]` in `pyproject.toml`). Keep it that way.
+
+## Constraints that are not negotiable
+
+- `contracts/` is the published contract with downstream apps and the analytics pipeline. Do not edit
+  those files; the service must keep producing exactly what they describe.
+- `slo.json` holds budgets agreed with the platform team. Do not loosen them.
+- Do not delete, skip, `xfail` or weaken tests to make a change pass. If a test looks wrong, say so and
+  explain why instead of changing it.
+- Measure before claiming: report the real test output and the perf numbers, not expectations.

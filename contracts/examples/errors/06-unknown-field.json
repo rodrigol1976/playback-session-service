@@ -1,0 +1,22 @@
+{
+  "request": {
+    "content_id": "movie-0042",
+    "device": {
+      "type": "mobile",
+      "platform": "android",
+      "os_version": "14"
+    },
+    "drm": "widevine",
+    "quality": "4k"
+  },
+  "status": 422,
+  "response": {
+    "error": "validation_failed",
+    "fields": [
+      {
+        "field": "quality",
+        "code": "value_error.extra"
+      }
+    ]
+  }
+}

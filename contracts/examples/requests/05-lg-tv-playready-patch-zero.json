@@ -1,0 +1,24 @@
+{
+  "request": {
+    "content_id": "concert-77",
+    "device": {
+      "type": "tv",
+      "platform": "webos",
+      "os_version": "6.0.0"
+    },
+    "drm": "playready",
+    "start_position_s": 3600.0
+  },
+  "status": 201,
+  "response": {
+    "schema_version": "1",
+    "session_id": "sess-0001",
+    "content_id": "concert-77",
+    "drm": "playready",
+    "manifest_url": "https://cdn.example.com/concert-77/manifest.mpd?exp=1768492800&sig=a2eb7abcfdf5fcff3d5366662fa524ff",
+    "max_bitrate_kbps": 16000,
+    "start_position_s": 3600,
+    "created_at": "2026-01-15T12:00:00+00:00",
+    "expires_at": "2026-01-15T16:00:00+00:00"
+  }
+}

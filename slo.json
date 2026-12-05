@@ -1,0 +1,6 @@
+{
+  "_comment": "Budgets agreed with the platform team (measured on a developer laptop). Do not loosen them to make a change pass.",
+  "startup_overhead_ms_p50": 140,
+  "create_session_latency_ms_p95": 3.0,
+  "get_session_latency_ms_p95": 2.5
+}
