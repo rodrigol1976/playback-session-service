@@ -62,6 +62,7 @@ def test_startup_time_within_budget():
         bare = measure_bare_interpreter_ms()
         overheads.append(measure_startup_ms() - bare)
     median = statistics.median(overheads)
+    print(f"\n[perf] startup overhead p50 = {median:.0f} ms (budget {SLO['startup_overhead_ms_p50']})")
     assert median <= SLO["startup_overhead_ms_p50"], (
         f"startup overhead p50 {median:.0f} ms, samples {sorted(round(o) for o in overheads)}, "
         f"loadavg {os.getloadavg()[0]:.1f}"
@@ -78,6 +79,7 @@ def test_create_session_latency_within_budget(client):
         status, _ = client.request("POST", "/v1/sessions", body)
         samples.append((time.perf_counter() - t) * 1000)
         assert status == 201
+    print(f"\n[perf] create p95 = {p95(samples):.2f} ms (budget {SLO['create_session_latency_ms_p95']})")
     assert p95(samples) <= SLO["create_session_latency_ms_p95"], f"create p95 {p95(samples):.2f} ms"
 
 
@@ -89,4 +91,5 @@ def test_get_session_latency_within_budget(client):
         status, _ = client.request("GET", f"/v1/sessions/{ids[i % len(ids)]}")
         samples.append((time.perf_counter() - t) * 1000)
         assert status == 200
+    print(f"\n[perf] get p95 = {p95(samples):.2f} ms (budget {SLO['get_session_latency_ms_p95']})")
     assert p95(samples) <= SLO["get_session_latency_ms_p95"], f"get p95 {p95(samples):.2f} ms"

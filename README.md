@@ -59,7 +59,7 @@ Budgets in [`slo.json`](slo.json), checked by `tests/test_performance.py`:
 ./scripts/setup.sh                      # .venv with pinned dependencies
 .venv/bin/python -m pytest              # everything
 .venv/bin/python -m pytest -m contract  # wire format only
-.venv/bin/python -m pytest -m perf      # budgets only
+.venv/bin/python -m pytest -m perf -q -s # budgets only, prints the measured numbers
 .venv/bin/python -m playback_session --port 8080
 ```
 
