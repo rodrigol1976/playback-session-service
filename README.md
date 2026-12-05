@@ -40,7 +40,12 @@ PlayReady on `webos`, `tizen` and `browser`.
 | Smart TV apps (Tizen, webOS) | response shape, timestamp format, float playhead accepted |
 | Mobile apps (iOS, Android) | response shape, error `code` values mapped to user messages |
 | Web player | response shape, `bitrate_cap_kbps` optional |
-| Analytics pipeline | timestamp format (`2026-01-15T12:00:00+00:00`), `schema_version` |
+| Analytics pipeline | installs this package and embeds `Session` in its own pydantic 2 models; timestamp format (`2026-01-15T12:00:00+00:00`), `schema_version` |
+
+None of these consumers can change before the deadline: Smart TV app versions already in the field
+only update through store certification (weeks), and the analytics pipeline already runs pydantic 2 and
+will not go back. Its consumer-driven check lives in `tests/test_consumer_analytics.py` and runs once the
+service is on pydantic 2.
 
 The published contract is in [`contracts/`](contracts/): JSON Schemas for request and response,
 recorded consumer requests with their expected responses, and error examples with their codes.

@@ -14,7 +14,9 @@ service yet, so it is not known whether it can ship safely before the deadline.
 1. Upgrade the dependency to the current pydantic 2 release.
 2. Run the real test suite and a pre-check on the upgraded code to find out what broke.
 3. Fix what broke without violating:
-   - the contract with downstream consumers (`contracts/`, unchanged);
+   - the contract with downstream consumers (`contracts/`, unchanged). TV apps in the field cannot be
+     updated before the freeze, and the analytics pipeline embeds `Session` in its own pydantic 2 models
+     (`tests/test_consumer_analytics.py`);
    - the latency and startup budgets (`slo.json`, unchanged);
    - the team policy that warnings are errors.
 4. Recommend **ship** or **wait**, backed by the results: test output before and after, perf numbers
